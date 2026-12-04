@@ -11,6 +11,7 @@ export const meRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/me",
     schema: {
+      operation: "getMe",
       tags: ["Me"],
       summary: "Get authenticated user train data",
       querystring: GetMeQuery,

@@ -15,6 +15,7 @@ export const statsRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/",
     schema: {
+      operation: "getStats",
       tags: ["Stats"],
       summary: "Get user stats",
       querystring: StatsQuery,

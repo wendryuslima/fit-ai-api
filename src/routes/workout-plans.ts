@@ -41,6 +41,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/",
     schema: {
+      operation: "listWorkoutPlans",
       tags: ["Workout Plan"],
       summary: "Get workout plans",
       querystring: GetWorkoutPlansQuery,
@@ -85,6 +86,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/:id",
     schema: {
+      operation: "getWorkoutPlan",
       tags: ["Workout Plan"],
       summary: "Get a workout plan by id",
       params: GetWorkoutPlanParams,
@@ -146,6 +148,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/:workoutPlanId/days/:workoutDayId",
     schema: {
+      operation: "getWorkoutDay",
       tags: ["Workout Day"],
       summary: "Get a workout day by id",
       params: GetWorkoutDayParams,
@@ -208,6 +211,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "POST",
     url: "/",
     schema: {
+      operation: "createWorkoutPlan", 
       tags: ["Workout Plan"],
       summary: "Create a workout plan",
       body: WorkoutPlan.omit({ id: true }),
@@ -260,6 +264,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "POST",
     url: "/:workoutPlanId/days/:workoutDayId/sessions",
     schema: {
+      operation: "startWorkoutSession",
       tags: ["Workout Session"],
       summary: "Start a workout session",
       body: StartWorkoutSessionBody,
@@ -338,6 +343,7 @@ export const workoutPlanRoutes = async (app: FastifyInstance) => {
     method: "PATCH",
     url: "/:workoutPlanId/days/:workoutDayId/sessions/:workoutSessionId",
     schema: {
+      operation: "updateWorkoutSession",
       tags: ["Workout Session"],
       summary: "Update a workout session",
       body: UpdateWorkoutSessionBody,

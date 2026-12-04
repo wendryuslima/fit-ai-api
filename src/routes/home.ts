@@ -21,6 +21,7 @@ export const homeRoutes = async (app: FastifyInstance) => {
     method: "GET",
     url: "/home/:date",
     schema: {
+      operation: "getHomeData",
       tags: ["Home"],
       summary: "Get home page data",
       params: HomeParams,
